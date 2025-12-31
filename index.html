@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Baby Zia 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #ffe6f0, #fff);
+      color: #444;
+      text-align: center;
+      overflow-x: hidden;
+      display: none;
+    }
+
+    section {
+      padding: 70px 20px;
+    }
+
+    h1, h2 {
+      color: #ff5fa2;
+    }
+
+    p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .card {
+      background: white;
+      margin: 30px auto;
+      padding: 30px;
+      border-radius: 25px;
+      max-width: 700px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      padding: 50px 20px;
+      font-size: 1.3rem;
+      color: #ff5fa2;
+    }
+
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #ff5fa2;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      z-index: 10;
+    }
+
+    .heart {
+      position: fixed;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 0; }
+      10% { opacity: 0.7; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- 🔐 PASSWORD PROTECTION -->
+<script>
+  const correctPassword = "zia0105"; // 🔴 CHANGE PASSWORD HERE
+  const input = prompt("This page is only for my baby Zia 💗\nEnter the password:");
+
+  if (input === correctPassword) {
+    document.body.style.display = "block";
+  } else {
+    alert("Wrong password 💔 This page is only for Zia.");
+    document.body.innerHTML = "";
+  }
+</script>
+
+<button class="music-btn" onclick="toggleMusic()">Play music 🎵</button>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/02/14/audio_22c9b2b5c0.mp3" type="audio/mpeg">
+</audio>
+
+<section>
+  <h1>Hi my baby Zia 💗</h1>
+  <p>
+    This little world was made just for you.  
+    Every word here is a piece of my heart, written with so much love.
+  </p>
+</section>
+
+<section class="card">
+  <h2>Since Your Birthday 🎂</h2>
+  <p id="countdown"></p>
+</section>
+
+<section class="card">
+  <h2>My Love Letter to You</h2>
+  <p>
+    My baby Zia,<br><br>
+    Loving you is one of the most beautiful things that has ever happened to me.
+    You came into my life quietly, but somehow changed everything.
+    You made ordinary days feel special and hard days feel lighter just by being you.<br><br>
+
+    I love the way you exist — the way you think, the way you care, the way you feel.
+    I love your softness, your strength, and even the parts you think aren’t perfect,
+    because to me, they are. You are.<br><br>
+
+    When I imagine my future, you’re always there.
+    In the little moments, in the big dreams, in the quiet nights and the loud laughter.
+    I don’t want a perfect life — I just want a life with you.<br><br>
+
+    Thank you for being you.
+    Thank you for loving me.
+    I promise to choose you, protect you, and love you —
+    today, tomorrow, and always.
+  </p>
+</section>
+
+<section class="card">
+  <h2>Our Future</h2>
+  <p>
+    No matter where life takes us,
+    I want my hand in yours and my heart with you.
+  </p>
+</section>
+
+<footer>
+  My baby Zia, I choose you — always. 💕  
+  I love you endlessly.
+</footer>
+
+<script>
+  // 🎵 Music toggle
+  let playing = false;
+  const music = document.getElementById("bgMusic");
+  const btn = document.querySelector(".music-btn");
+
+  function toggleMusic() {
+    if (!playing) {
+      music.play();
+      btn.innerText = "Pause music ⏸️";
+    } else {
+      music.pause();
+      btn.innerText = "Play music 🎵";
+    }
+    playing = !playing;
+  }
+
+  // 🎂 Birthday counter (Jan 05)
+  const countdownEl = document.getElementById("countdown");
+
+  function getLastBirthday() {
+    const now = new Date();
+    let year = now.getFullYear();
+    let birthday = new Date(year, 0, 5); // Jan = 0
+
+    if (now < birthday) {
+      birthday = new Date(year - 1, 0, 5);
+    }
+    return birthday;
+  }
+
+  function updateCountdown() {
+    const birthday = getLastBirthday();
+    const now = new Date();
+    const diff = now - birthday;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    countdownEl.innerHTML = `${days} days since my baby Zia’s birthday 🎂💗`;
+  }
+
+  updateCountdown();
+
+  // 💗 Floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.color = Math.random() > 0.5 ? "#ff5fa2" : "#ff85b3";
+    heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 400);
+</script>
+
+</body>
+</html>
